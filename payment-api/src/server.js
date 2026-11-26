@@ -10,12 +10,12 @@ const { connectDB, disconnectDB } = require('./config/db');
 const { errorHandler } = require('./middleware/errorHandler');
 const logger = require('./utils/logger');
 
+// ── Bootstrap: Validate environment before importing routes ──
+validateEnv();
+
 // Route imports
 const paymentRoutes = require('./routes/payment.routes');
 const webhookRoutes = require('./routes/webhook.routes');
-
-// ── Bootstrap ──────────────────────────────────────────────
-validateEnv();
 
 const app = express();
 

@@ -13,6 +13,9 @@ const { responseTime } = require('./middleware/responseTime');
 const logger = require('./utils/logger');
 const productCache = require('./utils/productCache');
 
+// ── Bootstrap: Validate environment before importing routes ──
+validateEnv();
+
 // Route imports
 const authRoutes = require('./routes/auth.routes');
 const userRoutes = require('./routes/user.routes');
@@ -20,9 +23,6 @@ const productRoutes = require('./routes/product.routes');
 const cartRoutes = require('./routes/cart.routes');
 const orderRoutes = require('./routes/order.routes');
 const internalRoutes = require('./routes/internal.routes');
-
-// ── Bootstrap ──────────────────────────────────────────────
-validateEnv();
 
 const app = express();
 
