@@ -14,4 +14,4 @@ jobs:
         run: curl -s -f https://aethel-core-api.onrender.com/health || echo "Core API ping failed, but continuing"
 
       - name: Ping Payment API
-        run: curl -s -f https://aethel-payment-api.onrender.com/health || echo "Payment API ping failed, but continuing"
+        run: curl -s -f https://aethel-payment-api-0g6p.onrender.com/health || echo "Payment API ping failed, but continuing"
