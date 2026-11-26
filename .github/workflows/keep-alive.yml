@@ -2,8 +2,8 @@ name: Keep Render Services Alive
 
 on:
   schedule:
-    # Runs every 14 minutes to prevent Render free tier from sleeping
-    - cron: '*/12 * * * *'
+    # Runs every 10 minutes (with safety buffer before Render's 15-minute sleep)
+    - cron: '*/10 * * * *'
   workflow_dispatch: # Allows manual triggering from GitHub UI
 
 jobs:
@@ -11,7 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping Core API
-        run: curl -s -f https://aethel-core-api-cwin.onrender.com/health || echo "Core API ping failed, but continuing"
+        run: |
+          echo "Pinging Core API..."
+          curl -s -f -m 30 https://aethel-core-api-cwin.onrender.com/health || echo "Core API ping failed, but continuing"
 
       - name: Ping Payment API
-        run: curl -s -f https://aethel-payment-api-0g6p.onrender.com/health || echo "Payment API ping failed, but continuing"
+        run: |
+          echo "Pinging Payment API..."
+          curl -s -f -m 30 https://aethel-payment-api-0g6p.onrender.com/health || echo "Payment API ping failed, but continuing"
