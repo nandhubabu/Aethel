@@ -90,24 +90,22 @@ jobs:
     name: Trigger Render Deployment
     runs-on: ubuntu-latest
     needs: build-and-push
+    env:
+      RENDER_CORE_HOOK: ${{ secrets.RENDER_CORE_HOOK }}
+      RENDER_PAYMENT_HOOK: ${{ secrets.RENDER_PAYMENT_HOOK }}
+      RENDER_FRONTEND_HOOK: ${{ secrets.RENDER_FRONTEND_HOOK }}
     
     steps:
       - name: Trigger Core API Deploy
         if: env.RENDER_CORE_HOOK != ''
-        env:
-          RENDER_CORE_HOOK: ${{ secrets.RENDER_CORE_HOOK }}
         run: curl -X POST "$RENDER_CORE_HOOK"
 
       - name: Trigger Payment API Deploy
         if: env.RENDER_PAYMENT_HOOK != ''
-        env:
-          RENDER_PAYMENT_HOOK: ${{ secrets.RENDER_PAYMENT_HOOK }}
         run: curl -X POST "$RENDER_PAYMENT_HOOK"
 
       - name: Trigger Frontend Deploy
         if: env.RENDER_FRONTEND_HOOK != ''
-        env:
-          RENDER_FRONTEND_HOOK: ${{ secrets.RENDER_FRONTEND_HOOK }}
         run: curl -X POST "$RENDER_FRONTEND_HOOK"
         
       - name: Deployment Instructions

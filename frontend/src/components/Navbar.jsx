@@ -141,8 +141,8 @@ const Navbar = () => {
               <Link to="/wishlist" onClick={() => setIsMobileMenuOpen(false)} style={{ color: '#fff' }}>Your Wishlist</Link>
               {user.role === 'vendor' && (
                 <>
-                  <Link to="/vendor/dashboard" onClick={() => setIsMobileMenuOpen(false)} style={{ color: '#fff', color: 'var(--secondary)' }}>Vendor Dashboard</Link>
-                  <Link to="/vendor/products/new" onClick={() => setIsMobileMenuOpen(false)} style={{ color: '#fff', color: 'var(--secondary)' }}>Add Product</Link>
+                  <Link to="/vendor/dashboard" onClick={() => setIsMobileMenuOpen(false)} style={{ color: 'var(--secondary)' }}>Vendor Dashboard</Link>
+                  <Link to="/vendor/products/new" onClick={() => setIsMobileMenuOpen(false)} style={{ color: 'var(--secondary)' }}>Add Product</Link>
                 </>
               )}
               <button onClick={handleLogout} style={{ textAlign: 'left', color: '#ef4444', background: 'none', border: 'none', fontSize: '1rem', padding: 0 }}>Sign Out</button>
