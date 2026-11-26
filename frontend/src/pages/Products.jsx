@@ -24,9 +24,16 @@ const Products = () => {
       if (catQuery && catQuery !== 'All') url += `&category=${catQuery}`;
       
       const res = await apiClient.get(url);
-      setProducts(res.data);
+      if (Array.isArray(res?.data)) {
+        setProducts(res.data);
+      } else if (Array.isArray(res)) {
+        setProducts(res);
+      } else {
+        setProducts([]);
+      }
     } catch (error) {
       console.error('Failed to fetch products', error);
+      setProducts([]);
     } finally {
       setLoading(false);
     }
@@ -57,8 +64,9 @@ const Products = () => {
 
   // Logic to separate "Top Offers" (where compareAtPrice is significantly higher than price)
   // For seed data without compareAtPrice, we can simulate offers or just use actual compareAtPrice if it exists.
-  const offers = products.filter(p => (p.compareAtPrice && p.compareAtPrice > p.price) || p.price < 2000); // Temporary logic for seed data to show some offers
-  const regularProducts = products.filter(p => !offers.includes(p));
+  const safeProducts = Array.isArray(products) ? products : [];
+  const offers = safeProducts.filter(p => p && ((p.compareAtPrice && p.compareAtPrice > p.price) || p.price < 2000)); // Temporary logic for seed data to show some offers
+  const regularProducts = safeProducts.filter(p => p && !offers.includes(p));
 
   // Capitalize category name for display
   const displayCategory = activeCategory === 'All' ? 'All Products' : activeCategory.charAt(0).toUpperCase() + activeCategory.slice(1);

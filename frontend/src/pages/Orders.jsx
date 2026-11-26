@@ -13,7 +13,7 @@ const Orders = () => {
     const fetchOrders = async () => {
       try {
         const res = await apiClient.get('/orders');
-        setOrders(res.data);
+        setOrders(Array.isArray(res?.data) ? res.data : (Array.isArray(res) ? res : []));
       } catch (err) {
         setError(err.message || 'Failed to load orders');
       } finally {

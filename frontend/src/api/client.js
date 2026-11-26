@@ -28,7 +28,13 @@ apiClient.interceptors.request.use(
 
 // Interceptor to handle global errors (e.g., 401 Unauthorized)
 apiClient.interceptors.response.use(
-  (response) => response.data, // Unpack Axios response wrapper
+  (response) => {
+    // If response is HTML instead of JSON (common when API URL is misconfigured and Vercel/Nginx serves index.html)
+    if (typeof response.data === 'string' && (response.data.trim().startsWith('<!DOCTYPE') || response.data.trim().startsWith('<html'))) {
+      return Promise.reject(new Error('Received HTML instead of JSON. Please verify that VITE_API_URL is configured.'));
+    }
+    return response.data;
+  },
   (error) => {
     // If token expired or invalid, log out user
     if (error.response && error.response.status === 401) {

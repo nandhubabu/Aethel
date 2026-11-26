@@ -38,9 +38,16 @@ const Home = () => {
     const fetchProducts = async () => {
       try {
         const res = await apiClient.get('/products?limit=24&sort=newest');
-        setProducts(res.data);
+        if (Array.isArray(res?.data)) {
+          setProducts(res.data);
+        } else if (Array.isArray(res)) {
+          setProducts(res);
+        } else {
+          setProducts([]);
+        }
       } catch (error) {
         console.error('Failed to fetch products', error);
+        setProducts([]);
       } finally {
         setLoading(false);
       }
@@ -70,7 +77,8 @@ const Home = () => {
 
   // Helper function to extract specific categories
   const getCategoryProducts = (categoryName, count = 4) => {
-    return products.filter(p => p.category === categoryName).slice(0, count);
+    if (!Array.isArray(products)) return [];
+    return products.filter(p => p && p.category === categoryName).slice(0, count);
   };
 
   const electronics = getCategoryProducts('electronics');
